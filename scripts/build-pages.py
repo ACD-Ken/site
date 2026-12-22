@@ -148,6 +148,10 @@ def stage(output):
         target = output / path
         target.parent.mkdir(parents=True, exist_ok=True)
         if path.as_posix() in PUBLIC_PAGES:
+            if path.parent.name == "DMB" and path.name != "privacy-policy.html":
+                source = ROOT / "DMB/maintenance.html"
+                if not source.is_file() or source.resolve() != source:
+                    raise ValueError("Missing or unsafe DMsgBox maintenance template")
             target.write_text(secure_page(path, source.read_text(encoding="utf-8")), encoding="utf-8")
         else:
             shutil.copyfile(source, target)

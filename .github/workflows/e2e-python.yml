@@ -15,11 +15,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
       - name: Install Playwright browsers
-        run: python -m playwright install --with-deps
+        timeout-minutes: 8
+        run: python -m playwright install --with-deps chromium
       - name: Start simple HTTP server
         run: python3 -m http.server 8000 &
       - name: Run pytest
-        run: pytest -q --junitxml=test-results/results.xml
+        run: pytest -q --browser chromium --junitxml=test-results/results.xml
       - name: Upload JUnit result
         if: always()
         uses: actions/upload-artifact@v7
