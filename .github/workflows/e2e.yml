@@ -15,7 +15,8 @@ jobs:
       - name: Run unit and security checks
         run: npm run test:unit
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps
+        timeout-minutes: 8
+        run: npx playwright install --with-deps chromium
       - name: Stage and serve published files
         run: |
           python3 scripts/build-pages.py _site
